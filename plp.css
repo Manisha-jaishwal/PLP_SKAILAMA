@@ -1,0 +1,379 @@
+:root {
+  --plp_bg: #f7f5f0;
+  --plp_surface: #ffffff;
+  --plp_ink: #1e1d1a;
+  --plp_inkMuted: #716d65;
+  --plp_line: #e5e0d6;
+  --plp_accent: #9a573f;
+  --plp_scrim: rgba(20, 19, 17, .48);
+  --plp_ok: #2f6f3e;
+  --plp_radius: 16px;
+  --plp_radiusSm: 10px;
+  --plp_shadow: 0 16px 40px rgba(28, 27, 24, .10);
+  --plp_drawerWidth: min(420px, 92vw);
+  --plp_container: 1180px;
+  --plp_fontSans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --plp_fontSerif: Georgia, "Times New Roman", serif;
+  --plp_buttonBg: #1e1d1a;
+  --plp_buttonFg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--plp_fontSans);
+  color: var(--plp_ink);
+  background: var(--plp_bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+
+.plpPage {
+  width: min(var(--plp_container), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 26px 0 72px;
+}
+
+.plpHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 70px;
+}
+.plpBrand {
+  color: var(--plp_ink);
+  text-decoration: none;
+  font-family: var(--plp_fontSerif);
+  font-size: 27px;
+  letter-spacing: -.03em;
+}
+.plpCartToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  border: 1px solid var(--plp_line);
+  border-radius: 999px;
+  padding: 8px 13px 8px 17px;
+  background: var(--plp_surface);
+  color: var(--plp_ink);
+}
+.plpCartToggle:hover { border-color: var(--plp_ink); }
+.plpCartCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--plp_ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plpIntro { max-width: 700px; margin-bottom: 42px; }
+.plpEyebrow {
+  margin: 0 0 10px;
+  color: var(--plp_accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.plpTitle {
+  margin: 0 0 12px;
+  font-family: var(--plp_fontSerif);
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+.plpSubtitle {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--plp_inkMuted);
+  font-size: 16px;
+}
+
+.plpGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.plpCard {
+  overflow: hidden;
+  border: 1px solid var(--plp_line);
+  border-radius: var(--plp_radius);
+  background: var(--plp_surface);
+}
+.plpCardImage {
+  min-height: 245px;
+  display: grid;
+  place-items: end start;
+  padding: 16px;
+}
+.plpCardTag {
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: rgba(255,255,255,.76);
+  backdrop-filter: blur(8px);
+  color: var(--plp_ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.plpCardBody { padding: 20px; }
+.plpCardName {
+  margin: 0 0 4px;
+  font-family: var(--plp_fontSerif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.plpPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.plpPrice { font-weight: 700; }
+.plpCompareAt {
+  color: var(--plp_inkMuted);
+  font-size: 13px;
+  text-decoration: line-through;
+}
+.plpVariantLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--plp_inkMuted);
+  font-size: 12px;
+}
+.plpVariantSelect {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid var(--plp_line);
+  border-radius: var(--plp_radiusSm);
+  padding: 8px 11px;
+  background: var(--plp_surface);
+  color: var(--plp_ink);
+}
+.plpAddButton {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: var(--plp_radiusSm);
+  background: var(--plp_buttonBg);
+  color: var(--plp_buttonFg);
+  font-weight: 700;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.plpAddButton:hover { opacity: .9; }
+.plpAddButton:active { transform: translateY(1px); }
+
+.plpDrawerMount { position: relative; z-index: 20; }
+.plpScrim {
+  position: fixed;
+  inset: 0;
+  background: var(--plp_scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.plpDrawer {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: var(--plp_drawerWidth);
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--plp_surface);
+  box-shadow: -18px 0 45px rgba(0,0,0,.13);
+  transform: translateX(102%);
+  transition: transform .25s ease;
+}
+.plpDrawerMount.plpDrawerOpen .plpScrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+.plpDrawerMount.plpDrawerOpen .plpDrawer { transform: translateX(0); }
+.plpDrawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 22px 17px;
+  border-bottom: 1px solid var(--plp_line);
+}
+.plpDrawerTitle {
+  margin: 0;
+  font-family: var(--plp_fontSerif);
+  font-size: 25px;
+  font-weight: 500;
+}
+.plpDrawerClose,
+.plpQtyButton,
+.plpRemoveButton {
+  border: 1px solid var(--plp_line);
+  background: var(--plp_surface);
+  color: var(--plp_ink);
+}
+.plpDrawerClose {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 23px;
+  line-height: 1;
+}
+.plpDrawerBody {
+  overflow-y: auto;
+  padding: 8px 22px 24px;
+}
+.plpEmpty {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  text-align: center;
+  color: var(--plp_inkMuted);
+}
+.plpEmptyTitle {
+  margin: 0;
+  color: var(--plp_ink);
+  font-family: var(--plp_fontSerif);
+  font-size: 22px;
+}
+.plpEmptyText { margin: 0; font-size: 14px; }
+
+.plpCartRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--plp_line);
+}
+.plpCartThumb {
+  width: 72px;
+  height: 82px;
+  border-radius: var(--plp_radiusSm);
+}
+.plpCartInfo { min-width: 0; }
+.plpCartName {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.plpCartVariant {
+  margin: 0 0 10px;
+  color: var(--plp_inkMuted);
+  font-size: 12px;
+}
+.plpCartMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.plpQty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--plp_line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.plpQtyButton {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-right: 1px solid var(--plp_line);
+}
+.plpQtyButton:last-child { border-right: 0; border-left: 1px solid var(--plp_line); }
+.plpQtyValue {
+  min-width: 30px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.plpLineTotal { font-size: 14px; font-weight: 700; }
+.plpRemoveButton {
+  margin-top: 8px;
+  border: 0;
+  padding: 0;
+  color: var(--plp_inkMuted);
+  font-size: 12px;
+  text-decoration: underline;
+}
+.plpRemoveButton:hover { color: var(--plp_ink); }
+
+.plpDrawerFoot {
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--plp_line);
+  background: var(--plp_surface);
+}
+.plpSubtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+.plpSubtotalLabel { color: var(--plp_inkMuted); font-size: 14px; }
+.plpSubtotalValue { font-size: 18px; font-weight: 800; }
+.plpCheckoutButton {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--plp_radiusSm);
+  background: var(--plp_buttonBg);
+  color: var(--plp_buttonFg);
+  font-weight: 800;
+}
+.plpCheckoutButton:disabled { opacity: .4; cursor: not-allowed; }
+
+.plpToast {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 18px);
+  opacity: 0;
+  pointer-events: none;
+  max-width: min(420px, calc(100% - 32px));
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--plp_ink);
+  color: #fff;
+  box-shadow: var(--plp_shadow);
+  font-size: 13px;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.plpToast.plpToastVisible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+:where(button, select, a):focus-visible {
+  outline: 2px solid var(--plp_accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .plpGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plpHeader { padding-bottom: 52px; }
+}
+@media (max-width: 600px) {
+  .plpPage {
+    width: min(100% - 28px, var(--plp_container));
+    padding-top: 18px;
+  }
+  .plpHeader { padding-bottom: 42px; }
+  .plpTitle { font-size: 48px; }
+  .plpGrid { grid-template-columns: 1fr; gap: 16px; }
+  .plpCardImage { min-height: 220px; }
+}

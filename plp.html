@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PLP — Storefront Take-home</title>
+  <link rel="stylesheet" href="plp.css" media="all" />
+</head>
+<body>
+  <main class="plpPage">
+    <header class="plpHeader">
+      <a class="plpBrand" href="#" aria-label="Lumen home">Lumen</a>
+      <button class="plpCartToggle" type="button" data-cart-toggle aria-controls="plpDrawer" aria-expanded="false">
+        <span>Cart</span>
+        <span class="plpCartCount" data-cart-count aria-label="0 items in cart" hidden>0</span>
+      </button>
+    </header>
+
+    <section class="plpIntro" aria-labelledby="plpTitle">
+      <p class="plpEyebrow">Curated everyday goods</p>
+      <h1 class="plpTitle" id="plpTitle" data-collection-title></h1>
+      <p class="plpSubtitle" data-collection-subtitle></p>
+    </section>
+
+    <section class="plpGrid" data-grid-mount aria-label="Products"></section>
+  </main>
+
+  <div class="plpDrawerMount" data-drawer-mount></div>
+  <div class="plpToast" data-toast role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    window.shopifyLiquidValuesPLP = window.shopifyLiquidValuesPLP ?? {
+      collectionTitle: "The everyday edit",
+      collectionSubtitle: "Thoughtful pieces for coffee, water, and the small rituals in between.",
+      products: [
+        {
+          id: "p101",
+          name: "Lumen Ceramic Mug",
+          category: "Drinkware",
+          price: 28,
+          compareAt: 34,
+          gradient: "linear-gradient(135deg, #ead8c7 0%, #c9a88c 100%)",
+          variants: [
+            { id: "v101a", name: "Sand" },
+            { id: "v101b", name: "Charcoal" }
+          ]
+        },
+        {
+          id: "p102",
+          name: "Harbor Tumbler",
+          category: "Drinkware",
+          price: 32,
+          compareAt: null,
+          gradient: "linear-gradient(135deg, #d5e0df 0%, #78918f 100%)",
+          variants: [
+            { id: "v102a", name: "Mist" },
+            { id: "v102b", name: "Forest" },
+            { id: "v102c", name: "Ink" }
+          ]
+        },
+        {
+          id: "p103",
+          name: "Dune Carafe",
+          category: "Kitchen",
+          price: 46,
+          compareAt: 52,
+          gradient: "linear-gradient(135deg, #efe6d2 0%, #c7a976 100%)",
+          variants: [
+            { id: "v103a", name: "Natural" },
+            { id: "v103b", name: "Smoke" }
+          ]
+        },
+        {
+          id: "p104",
+          name: "Field Glass Set",
+          category: "Drinkware",
+          price: 38,
+          compareAt: null,
+          gradient: "linear-gradient(135deg, #dce8e4 0%, #a4b9aa 100%)",
+          variants: [
+            { id: "v104a", name: "Clear" },
+            { id: "v104b", name: "Olive" }
+          ]
+        },
+        {
+          id: "p105",
+          name: "Arc Serving Bowl",
+          category: "Tabletop",
+          price: 54,
+          compareAt: 62,
+          gradient: "linear-gradient(135deg, #e9d8d2 0%, #b98d80 100%)",
+          variants: [
+            { id: "v105a", name: "Clay" },
+            { id: "v105b", name: "Stone" }
+          ]
+        },
+        {
+          id: "p106",
+          name: "North Linen Tote",
+          category: "Everyday",
+          price: 26,
+          compareAt: null,
+          gradient: "linear-gradient(135deg, #e6e0d5 0%, #aaa397 100%)",
+          variants: [
+            { id: "v106a", name: "Oat" },
+            { id: "v106b", name: "Graphite" }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script src="plp.js" defer></script>
+</body>
+</html>
